@@ -1,0 +1,56 @@
+import java.util.Scanner;
+import java.time.LocalDateTime;
+
+class Car {
+    private String color;
+    private int year;
+
+    public Car(String color, int year) {
+        this.color = color;
+        this.year = year;
+    }
+
+    public int calculateAge(int currentYear) {
+        return currentYear - year;
+    }
+
+    public void printDetails() {
+        System.out.println("Color: " + color);
+        System.out.println("Year: " + year);
+    }
+}
+
+public class SurnameID_Intro{
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter color of Car 1: ");
+        String color1 = scanner.next();
+
+        System.out.print("Enter year of Car 1: ");
+        int year1 = scanner.nextInt();
+
+        System.out.print("Enter color of Car 2: ");
+        String color2 = scanner.next();
+        scanner.nextLine();
+
+        System.out.print("Enter year of Car 2: ");
+        int year2 = scanner.nextInt();
+        scanner.close();
+
+        Car car1 = new Car(color1, year1);
+        Car car2 = new Car(color2, year2);
+
+        System.out.println("\nCar 1 Details:");
+        car1.printDetails();
+        System.out.println("Age (current year is 2025): " + car1.calculateAge(2025));
+
+        System.out.println("\nCar 2 Details:");
+        car2.printDetails();
+        System.out.println("Age (current year is 2025): " + car2.calculateAge(2025));
+        
+        System.out.println("Current time: " + LocalDateTime.now());
+        
+        
+    }
+}
